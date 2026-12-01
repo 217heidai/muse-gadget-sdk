@@ -230,7 +230,8 @@ static char s_noise_host[256] = NOISE_DEFAULT_HOST;
 // dispatched before the next read, and mbedtls's AES-GCM decrypts in place, as
 // it does TLS records. A frame that can't be decoded ends the session, so
 // nothing retries the payload it overwrote.
-#if SMALL_CONTROL_SESSION && CONFIG_MUSE_BOARD_M5STACK_CARDPUTER_ADV
+#if SMALL_CONTROL_SESSION && (CONFIG_MUSE_BOARD_M5STACK_CARDPUTER_ADV || \
+                              CONFIG_MUSE_BOARD_AI_PASSPORT)
 #define INBOUND_IN_PLACE 1
 #else
 #define INBOUND_IN_PLACE 0
