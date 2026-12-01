@@ -87,7 +87,16 @@ typedef struct {
 // at the result-queue boundary, before every control chunk, tunnel batch and
 // ping. Download admission also leaves this margin after its allocations.
 // It is not a contiguous-allocation requirement or a reservation.
+// Smallest control sessions (Cardputer ADV, AI Passport, AtomS3) take 12 KB: keep in sync with CARDPUTER_CONTROL_SESSION in noise_control.cpp.
+// Measured turn-time free DMA + queued peaks at ~15.4 KB, so 16 KB is unreachable during a turn (pump stalls, PTT fails CAN'T KEEP UP); 12 KB leaves ~2.7 KB margin.
+#if ((CONFIG_MUSE_ENABLED && !CONFIG_SPIRAM && !CONFIG_HOMEHUB_TUNNEL) || \
+     CONFIG_HOMEHUB_LED_BACKEND_CYD_ILI9341) && \
+    (CONFIG_MUSE_BOARD_M5STACK_CARDPUTER_ADV || \
+     CONFIG_MUSE_BOARD_AI_PASSPORT || CONFIG_MUSE_BOARD_M5STACK_ATOMS3)
+#define NOISE_TX_DMA_RESERVE_BYTES (12 * 1024)
+#else
 #define NOISE_TX_DMA_RESERVE_BYTES (16 * 1024)
+#endif
 
 // Total-free burst margin for tunnel batches, result dequeue, every control
 // chunk and tunnel pings. Optionally return the same sample for diagnostics.
